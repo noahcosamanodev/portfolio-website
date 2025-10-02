@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Noah's Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      display: flex;
+    }
+
+    /* Header */
+    header {
+      background-color: #00796b; 
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 2;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      background-color: #004d40;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 80px;
+      transition: transform 0.3s ease;
+      transform: translateX(0);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sidebar.closed {
+      transform: translateX(-100%);
+    }
+
+    .sidebar button {
+      width: 160px;
+      margin: 10px;
+      padding: 12px 20px;
+      background-color: #00695c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    .sidebar button:hover {
+      background-color: #00897b;
+    }
+
+    /* Toggle button */
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 210px;
+      background-color: #004d40;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      z-index: 3;
+      font-size: 20px;
+      transition: left 0.3s ease;
+    }
+
+    .sidebar.closed + .toggle-btn {
+      left: 10px;
+    }
+
+    /* Main content */
+    .main {
+      margin-top: 100px;
+      margin-left: 200px;
+      padding: 20px;
+      transition: margin-left 0.3s ease;
+      width: 100%;
+    }
+
+    .sidebar.closed ~ .main {
+      margin-left: 0;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      color: #004d40;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar" id="sidebar">
+    <button onclick="window.location.href='about.html'">About Me</button>
+    <button onclick="window.location.href='projects.html'">Projects</button>
+  </div>
+
+  <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">←</button>
+
+  <header>Noah's Portfolio</header>
+
+  <div class="main" id="main">
+    <section>
+      <h2>Welcome</h2>
+      <p>This is the homepage of my portfolio. Use the sidebar to navigate to different sections.</p>
+    </section>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const toggleBtn = document.getElementById("toggleBtn");
+
+      sidebar.classList.toggle("closed");
+
+      // Change arrow direction
+      if (sidebar.classList.contains("closed")) {
+        toggleBtn.innerText = "→";
+      } else {
+        toggleBtn.innerText = "←";
+      }
+    }
+  </script>
+
+</body>
+</html>
